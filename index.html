@@ -3,8 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weji &mdash; The Emoji Ouija Board</title>
-  <meta name="description" content="Weji is the Emoji Ouija Board. A laser-cut wooden spirit board that lets you communicate with the beyond &mdash; in emoji. Made in RVA.">
+  <title>Weji &mdash; The Emoji Spirit Board</title>
+  <meta name="description" content="Weji is a laser-cut wooden spirit board that answers in emoji instead of letters. Handmade in Richmond, Virginia. Coming to Kickstarter in late summer 2027.">
+  <link rel="canonical" href="https://wejiboard.com/">
+  <meta name="theme-color" content="#0e0b08">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Weji">
+  <meta property="og:url" content="https://wejiboard.com/">
+  <meta property="og:title" content="Weji — The Emoji Spirit Board">
+  <meta property="og:description" content="A laser-cut wooden spirit board where the ghosts answer in emoji. Handmade in RVA. Coming to Kickstarter in late summer 2027.">
+  <meta property="og:image" content="https://wejiboard.com/images/photo2.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1200">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Weji — The Emoji Spirit Board">
+  <meta name="twitter:description" content="A laser-cut wooden spirit board where the ghosts answer in emoji. Coming to Kickstarter late summer 2027.">
+  <meta name="twitter:image" content="https://wejiboard.com/images/photo2.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet">
@@ -598,7 +615,48 @@
       .gallery-grid { grid-template-columns: 1fr; }
       .gallery-item.wide { grid-column: span 1; }
       .gallery-item.wide img { aspect-ratio: 1; }
+      .notify-form { flex-direction: column; align-items: stretch; }
     }
+
+    /* ── COMING SOON + NOTIFY ── */
+    .coming-badge {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(201,146,10,0.4);
+      border-radius: 2px;
+      padding: 0.35rem 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .price-note {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--wood-dark);
+      margin-bottom: 1.5rem;
+    }
+    .notify-form { display: flex; gap: 0.6rem; flex-wrap: wrap; max-width: 440px; }
+    .notify-form input[type=email] {
+      flex: 1; min-width: 200px;
+      padding: 0.95rem 1rem;
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      border: 1px solid rgba(92,56,16,0.4);
+      border-radius: 2px;
+      background: rgba(255,255,255,0.6);
+      color: var(--ink);
+      outline: none;
+    }
+    .notify-form input[type=email]:focus { border-color: var(--wood); box-shadow: 0 0 0 3px rgba(201,146,10,0.18); }
+    .notify-form .btn-gold { cursor: pointer; border: none; }
+    .notify-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .notify-note { margin-top: 0.8rem; font-size: 0.85rem; font-style: italic; color: var(--wood-dark); min-height: 1.1em; }
+    .notify-note.on-dark { color: rgba(240,230,208,0.75); }
+    .notify-form.on-dark { margin: 0 auto; }
+    .notify-form.on-dark input[type=email] { background: rgba(14,11,8,0.5); color: var(--parchment); border-color: rgba(201,146,10,0.3); }
   </style>
 </head>
 <body>
@@ -609,8 +667,8 @@
     <ul class="nav-links">
       <li><a href="#what">About</a></li>
       <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#shop">Shop</a></li>
-      <li><a href="#shop" class="nav-cta">Buy Now</a></li>
+      <li><a href="#how">How to Play</a></li>
+      <li><a href="#notify" class="nav-cta">Notify Me</a></li>
     </ul>
   </nav>
 
@@ -620,18 +678,22 @@
       <div>
         <p class="hero-eyebrow">&#x2665; The Spirit Board for the Digital Age</p>
         <h1>Weji</h1>
-        <p class="hero-sub-title">The Emoji Ouija Board</p>
+        <p class="hero-sub-title">The Emoji Spirit Board</p>
         <p class="hero-desc">
           The spirits have upgraded. Instead of spelling out words one letter at a time,
           now they can express themselves in the universal language of our age &mdash; emoji.
         </p>
         <div class="hero-actions">
-          <a href="#shop" class="btn btn-gold">Get Your Weji &#x1F52E;</a>
-          <a href="#what" class="btn btn-outline">How It Works</a>
+          <a href="#notify" class="btn btn-gold">Get on the List &#x1F52E;</a>
+          <a href="#how" class="btn btn-outline">How It Works</a>
         </div>
       </div>
       <div class="hero-img-wrap">
-        <img class="hero-img" src="images/photo2.jpg" alt="Weji emoji ouija board with planchette">
+        <picture>
+          <source srcset="images/photo2.webp" type="image/webp">
+          <img class="hero-img" src="images/photo2.jpg" width="1600" height="1200" fetchpriority="high"
+               alt="The Weji emoji spirit board with its dark walnut planchette">
+        </picture>
         <span class="hero-img-caption">Made in RVA &#x2665;</span>
       </div>
     </div>
@@ -647,14 +709,18 @@
     <div class="what-inner">
       <div>
         <p class="section-eyebrow">What is Weji?</p>
-        <h2 class="section-title">Ouija for the<br>Emoji Era</h2>
+        <h2 class="section-title">A Spirit Board for the<br>Emoji Era</h2>
         <div class="section-body">
           <p>Weji is a laser-cut wooden spirit board featuring a hand-selected grid of emoji instead of the traditional alphabet. The planchette &mdash; hand-crafted from dark walnut &mdash; slides across the board to point at emoji, letting the spirits communicate in the only language that truly transcends the mortal plane.</p>
           <p>Is the ghost happy? Sad? Did it want pizza? Now you&rsquo;ll know. Weji was created at Global Game Jam and has been haunting living rooms, antique shops, and curiosity cabinets ever since.</p>
           <p style="color:var(--gold);font-style:normal;font-weight:600;">The spirits have always had opinions. Now they have options.</p>
         </div>
       </div>
-      <img class="what-img" src="images/photo1.jpg" alt="Weji board photographed in a curiosity shop">
+      <picture>
+        <source srcset="images/photo1.webp" type="image/webp">
+        <img class="what-img" src="images/photo1.jpg" width="1600" height="1200" loading="lazy"
+             alt="Weji board photographed in a curiosity shop among taxidermy and specimens">
+      </picture>
     </div>
   </section>
 
@@ -670,48 +736,48 @@
       <div class="board-title-bar">&#x1F52E; weji &#x1F52E;</div>
 
       <!-- Row 1: Objects -->
-      <div class="board-cell">&#x1F4A5;</div>
-      <div class="board-cell">&#x1F3AF;</div>
-      <div class="board-cell">&#x1F355;</div>
-      <div class="board-cell">&#x1F37A;</div>
-      <div class="board-cell">&#x1F4B0;</div>
-      <div class="board-cell">&#x1F525;</div>
-      <div class="board-cell">&#x1F48E;</div>
-      <div class="board-cell">&#x26A1;</div>
+      <div class="board-cell" role="img" aria-label="collision">&#x1F4A5;</div>
+      <div class="board-cell" role="img" aria-label="target">&#x1F3AF;</div>
+      <div class="board-cell" role="img" aria-label="pizza">&#x1F355;</div>
+      <div class="board-cell" role="img" aria-label="beer">&#x1F37A;</div>
+      <div class="board-cell" role="img" aria-label="money bag">&#x1F4B0;</div>
+      <div class="board-cell" role="img" aria-label="fire">&#x1F525;</div>
+      <div class="board-cell" role="img" aria-label="gem stone">&#x1F48E;</div>
+      <div class="board-cell" role="img" aria-label="high voltage">&#x26A1;</div>
 
       <!-- Row 2: More objects -->
-      <div class="board-cell">&#x2620;&#xFE0F;</div>
-      <div class="board-cell">&#x1F577;&#xFE0F;</div>
-      <div class="board-cell">&#x1F3B8;</div>
-      <div class="board-cell">&#x1F370;</div>
-      <div class="board-cell">&#x1F984;</div>
-      <div class="board-cell">&#x1F4AF;</div>
-      <div class="board-cell">&#x2764;&#xFE0F;</div>
-      <div class="board-cell">&#x1F919;</div>
+      <div class="board-cell" role="img" aria-label="skull and crossbones">&#x2620;&#xFE0F;</div>
+      <div class="board-cell" role="img" aria-label="spider">&#x1F577;&#xFE0F;</div>
+      <div class="board-cell" role="img" aria-label="guitar">&#x1F3B8;</div>
+      <div class="board-cell" role="img" aria-label="cake">&#x1F370;</div>
+      <div class="board-cell" role="img" aria-label="unicorn">&#x1F984;</div>
+      <div class="board-cell" role="img" aria-label="hundred points">&#x1F4AF;</div>
+      <div class="board-cell" role="img" aria-label="red heart">&#x2764;&#xFE0F;</div>
+      <div class="board-cell" role="img" aria-label="call me hand">&#x1F919;</div>
 
       <!-- Row 3: More -->
-      <div class="board-cell">&#x231B;</div>
-      <div class="board-cell">&#x1F3B2;</div>
-      <div class="board-cell">&#x1F440;</div>
-      <div class="board-cell">&#x1F47B;</div>
-      <div class="board-cell">&#x1F52B;</div>
-      <div class="board-cell">&#x1F48D;</div>
-      <div class="board-cell">&#x1F3B5;</div>
-      <div class="board-cell">&#x1F9EB;</div>
+      <div class="board-cell" role="img" aria-label="hourglass">&#x231B;</div>
+      <div class="board-cell" role="img" aria-label="game die">&#x1F3B2;</div>
+      <div class="board-cell" role="img" aria-label="eyes">&#x1F440;</div>
+      <div class="board-cell" role="img" aria-label="ghost">&#x1F47B;</div>
+      <div class="board-cell" role="img" aria-label="water pistol">&#x1F52B;</div>
+      <div class="board-cell" role="img" aria-label="ring">&#x1F48D;</div>
+      <div class="board-cell" role="img" aria-label="musical note">&#x1F3B5;</div>
+      <div class="board-cell" role="img" aria-label="test tube">&#x1F9EB;</div>
 
       <!-- Row 4: Faces -->
-      <div class="board-cell">&#x1F60E;</div>
-      <div class="board-cell">&#x1F607;</div>
-      <div class="board-cell">&#x1F621;</div>
-      <div class="board-cell">&#x1F913;</div>
-      <div class="board-cell">&#x1F62C;</div>
-      <div class="board-cell">&#x1F480;</div>
-      <div class="board-cell">&#x1F47D;</div>
-      <div class="board-cell">&#x1F916;</div>
+      <div class="board-cell" role="img" aria-label="smiling face with sunglasses">&#x1F60E;</div>
+      <div class="board-cell" role="img" aria-label="smiling face with halo">&#x1F607;</div>
+      <div class="board-cell" role="img" aria-label="angry face">&#x1F621;</div>
+      <div class="board-cell" role="img" aria-label="nerd face">&#x1F913;</div>
+      <div class="board-cell" role="img" aria-label="grimacing face">&#x1F62C;</div>
+      <div class="board-cell" role="img" aria-label="skull">&#x1F480;</div>
+      <div class="board-cell" role="img" aria-label="alien">&#x1F47D;</div>
+      <div class="board-cell" role="img" aria-label="robot">&#x1F916;</div>
 
       <!-- Yes/No -->
-      <div class="board-yes-no">&#x2705; YES</div>
-      <div class="board-yes-no">NO &#x274C;</div>
+      <div class="board-yes-no" role="img" aria-label="Yes">&#x2705; YES</div>
+      <div class="board-yes-no" role="img" aria-label="No">NO &#x274C;</div>
 
       <div class="board-made-in">Made in RVA &nbsp;&middot;&nbsp; Global Game Jam &nbsp;&middot;&nbsp; wejiboard.com</div>
     </div>
@@ -753,19 +819,24 @@
     <h2 class="section-title">Weji Sightings</h2>
     <div class="gallery-grid">
       <div class="gallery-item wide">
-        <img src="images/photo1.jpg" alt="Weji in a curiosity shop among taxidermy and specimens" loading="lazy">
+        <picture><source srcset="images/photo3.webp" type="image/webp">
+          <img src="images/photo3.jpg" width="1600" height="1200" alt="Weji board, close detail of the engraved emoji grid" loading="lazy"></picture>
       </div>
       <div class="gallery-item">
-        <img src="images/photo3.jpg" alt="Weji board detail" loading="lazy">
+        <picture><source srcset="images/photo5.webp" type="image/webp">
+          <img src="images/photo5.jpg" width="1200" height="1600" alt="Weji board resting on a skeleton with crystals" loading="lazy"></picture>
       </div>
       <div class="gallery-item">
-        <img src="images/photo4.jpg" alt="Weji planchette on white fur" loading="lazy">
+        <picture><source srcset="images/photo4.webp" type="image/webp">
+          <img src="images/photo4.jpg" width="1600" height="1200" alt="Weji walnut planchette on white fur" loading="lazy"></picture>
       </div>
       <div class="gallery-item">
-        <img src="images/photo5.jpg" alt="Weji board on skeleton with crystals" loading="lazy">
+        <picture><source srcset="images/photo2.webp" type="image/webp">
+          <img src="images/photo2.jpg" width="1600" height="1200" alt="Weji board with its planchette, ready for a seance" loading="lazy"></picture>
       </div>
       <div class="gallery-item wide">
-        <img src="images/photo6.jpg" alt="Weji planchette with comparative anatomy specimens" loading="lazy">
+        <picture><source srcset="images/photo6.webp" type="image/webp">
+          <img src="images/photo6.jpg" width="1600" height="900" alt="Weji planchette among comparative anatomy specimens" loading="lazy"></picture>
       </div>
     </div>
   </section>
@@ -773,11 +844,14 @@
   <!-- SHOP -->
   <div id="shop" class="shop-section">
     <div class="shop-inner">
-      <img class="shop-img" src="images/photo4.jpg" alt="Weji planchette — dark walnut">
-      <div class="shop-info">
-        <p class="shop-eyebrow">Order Your Board</p>
+      <picture>
+        <source srcset="images/photo4.webp" type="image/webp">
+        <img class="shop-img" src="images/photo4.jpg" width="1600" height="1200" loading="lazy" alt="Weji planchette, hand-finished dark walnut">
+      </picture>
+      <div class="shop-info" id="notify">
+        <span class="coming-badge">Coming Kickstarter &middot; Late Summer 2027</span>
         <h2>Weji Board</h2>
-        <div class="shop-price">$35</div>
+        <p class="price-note">Intended retail $35 &middot; in time for Halloween</p>
         <p>A laser-cut, laser-engraved spirit board in birch plywood featuring 30+ emoji, hand-finished with a dark walnut planchette. Ready to channel the beyond.</p>
         <p>Handcrafted in Richmond, Virginia. Each board is unique &mdash; minor variations in the wood grain are features, not bugs.</p>
         <ul class="shop-includes">
@@ -785,10 +859,17 @@
           <li>Hand-cut dark walnut planchette</li>
           <li>30+ emoji + YES / NO</li>
           <li>Made in RVA</li>
-          <li>Born at Global Game Jam</li>
+          <li>Born at a game jam</li>
         </ul>
-        <a href="mailto:hello@wejiboard.com" class="btn btn-gold" style="font-size:0.85rem; padding:1rem 2.5rem;">Order Now &#x1F52E;</a>
-        <p style="margin-top:1rem; font-size:0.82rem; color:rgba(14,11,8,0.5); font-style:normal; font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.08em;">hello@wejiboard.com</p>
+        <form class="notify-form" name="weji-launch" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="weji-launch">
+          <input type="hidden" name="source" value="wejiboard.com">
+          <p class="notify-hp"><label>Leave this empty <input name="bot-field"></label></p>
+          <input type="email" name="email" placeholder="you@beyond.com" aria-label="Email address" autocomplete="email" required>
+          <button type="submit" class="btn btn-gold" style="font-size:0.78rem; padding:0.95rem 1.8rem;">Notify Me &#x1F52E;</button>
+        </form>
+        <p class="notify-note" role="status" aria-live="polite">Leave your email and we&rsquo;ll tell you the moment Weji hits Kickstarter. No spam, just the summons.</p>
+        <p style="margin-top:1rem; font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.08em; color:rgba(14,11,8,0.5);">Questions? hello@wejiboard.com</p>
       </div>
     </div>
   </div>
@@ -803,8 +884,8 @@
   <div class="cta-section">
     <div class="ornament" style="font-size:2rem; margin-bottom:1rem; opacity:0.8;">&#x1F52E;</div>
     <h2>The Spirits Are Waiting.</h2>
-    <p>They have emojis to share. Don&rsquo;t keep them waiting.</p>
-    <a href="mailto:hello@wejiboard.com" class="btn btn-gold" style="font-size:0.9rem; padding:1.1rem 3rem;">Get Your Weji &#x1F52E;</a>
+    <p>Weji comes to Kickstarter in late summer 2027, in time for Halloween. Be first through the veil.</p>
+    <a href="#notify" class="btn btn-gold" style="font-size:0.9rem; padding:1.1rem 3rem;">Get on the List &#x1F52E;</a>
   </div>
 
   <!-- FOOTER -->
@@ -813,11 +894,38 @@
     <ul class="footer-links">
       <li><a href="#what">About</a></li>
       <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#shop">Shop</a></li>
+      <li><a href="#notify">Notify Me</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
       <li><a href="mailto:hello@wejiboard.com">Contact</a></li>
     </ul>
-    <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(240,230,208,0.2); letter-spacing:0.05em;">&copy; 2025 Weji &middot; Made in RVA</span>
+    <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(240,230,208,0.2); letter-spacing:0.05em;">&copy; 2026 Weji &middot; Made in RVA</span>
   </footer>
+
+  <script>
+    (function () {
+      var form = document.querySelector('form[name="weji-launch"]');
+      if (!form) return;
+      var note = document.querySelector('.notify-note');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var hp = form.querySelector('[name="bot-field"]');
+        if (hp && hp.value) { return; }
+        var emailEl = form.querySelector('input[type=email]');
+        var email = (emailEl.value || '').trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          if (note) note.textContent = 'That email won’t reach the other side. Try again?';
+          return;
+        }
+        var btn = form.querySelector('button'), label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Summoning…';
+        var body = new URLSearchParams(new FormData(form)).toString();
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+          .then(function () { form.reset(); if (note) note.textContent = '✓ You’re on the list. Watch your inbox for a sign.'; })
+          .catch(function () { if (note) note.textContent = 'The veil resisted. Try again in a moment.'; })
+          .finally(function () { btn.disabled = false; btn.textContent = label; });
+      });
+    })();
+  </script>
 
 </body>
 </html>
