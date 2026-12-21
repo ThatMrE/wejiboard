@@ -1,6 +1,8 @@
 # Weji
 
-Weji is a laser-cut wooden spirit board that answers in emoji instead of letters. Handmade in Richmond, Virginia, and headed to Kickstarter in late summer 2027.
+Weji is a laser-cut birch plywood spirit board with a hand-finished dark walnut planchette. It answers in emoji instead of letters. Handmade in Richmond, Virginia.
+
+The Kickstarter runs August 10 – September 2, 2027. Shipping is US-only. Boards ship September 27 – October 15, 2027, before Halloween, and custom boards ship in November 2027.
 
 The site is a static page: the board story, a photo gallery, and a launch-list form that posts to Netlify Forms.
 
