@@ -98,7 +98,7 @@ def registry():
     Read on every call. The file is tiny, and an edit takes effect at the next /model."""
     path = Path(os.getenv("TINYHARNESS_MODELS") or Path(__file__).with_name("models.json"))
     try:
-        extra = json.loads(path.read_text()) if path.exists() else {}
+        extra = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     except json.JSONDecodeError as e:
         raise ValueError(f"{path} is not valid JSON: {e}") from None
     providers = {k: dict(v) for k, v in PROVIDERS.items()}
@@ -185,7 +185,7 @@ def catalog(current=None, check=False):
     if check:
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(len(providers)) as pool:
-            checks = dict(zip(providers, pool.map(lambda n: check_key(n, providers[n]), providers)))
+            checks = dict(zip(providers, pool.map(lambda n: check_key(n, providers[n]), providers), strict=True))
     rows = []
     for n, p in providers.items():
         model = default_model(n, p) or f"(none: use {n}:<model-id>)"
@@ -229,7 +229,7 @@ def _post(url, headers, body, retries=4):
             raise RuntimeError(f"no reply from {url} within {timeout:g}s; set LLM_TIMEOUT "
                                f"(or --timeout) higher for long prompts") from None
         except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:2000]
+            detail = e.read().decode("utf-8", errors="replace")[:2000]
             out_of_quota = e.code == 429 and any(w in detail.lower() for w in ("quota", "credit", "billing"))
             if e.code in (429, 500, 502, 503, 529) and attempt < retries and not out_of_quota:
                 time.sleep(2 ** attempt)
@@ -527,8 +527,9 @@ def install_skill(repo, name="other-models"):
     if name != "other-models":
         raise ValueError(f"no skill named {name!r}: other-models or harness")
     skill = next((p for p in (here.with_name("SKILL.md"),
+                              here.parent.parent / "other-models" / "SKILL.md",
                               here.parent / "plugins/other-models/skills/other-models/SKILL.md")
-                  if p.exists() and "name: other-models" in p.read_text()), None)
+                  if p.exists() and "name: other-models" in p.read_text(encoding="utf-8")), None)
     if not skill:
         raise FileNotFoundError("SKILL.md not found next to this file")
     dest.mkdir(parents=True, exist_ok=True)

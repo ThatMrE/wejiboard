@@ -5,7 +5,9 @@ description: Call other LLMs (Grok, Gemini, OpenAI GPT, DeepSeek, Mistral, Groq,
 
 # Other models
 
-`llm.py`, in this skill's base directory, is one Python file with no dependencies.
+The model client lives once, in the tinyharness skill, as `providers.py`.
+This skill's `llm.py` is a thin loader for that file, so there is a single copy to maintain.
+`llm.py` (and the vendored copy of `providers.py`) is one Python file with no dependencies.
 Every model is named by a **spec**:
 
 | Spec | Means |
@@ -43,7 +45,7 @@ Copy the file into their project; do not import it from this skill folder, which
 part of their repository:
 
 ```bash
-cp <base dir>/llm.py <project>/llm.py
+cp <harness skill dir>/providers.py <project>/llm.py
 ```
 
 ```python

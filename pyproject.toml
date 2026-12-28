@@ -1,0 +1,36 @@
+[project]
+name = "wejiboard"
+version = "0.1.0"
+description = "Weji launch site and the stdlib-only tinyharness / other-models Python skills."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+
+[tool.ruff]
+target-version = "py314"
+src = [".claude/skills/harness", ".claude/skills/other-models", "tests"]
+extend-exclude = [".claude/skills/harness/webui.html"]
+
+[tool.ruff.lint]
+# The harness sources keep a compact article style (combined imports, one-line branches).
+select = ["E4", "E7", "E9", "F", "W", "B"]
+ignore = ["E401", "E701", "E702", "E741"]
+
+[tool.mypy]
+python_version = "3.14"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = false
+files = [".claude/skills/harness", ".claude/skills/other-models", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

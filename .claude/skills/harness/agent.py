@@ -43,14 +43,14 @@ class Session:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.entries, self.head = {}, None
         if self.path.exists():
-            for line in self.path.read_text().splitlines():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
                 e = json.loads(line)
                 self.entries[e["id"]] = e
                 self.head = e["id"]
 
     def append(self, msg):
         e = {"id": uuid.uuid4().hex[:8], "parent": self.head, "ts": time.time(), "msg": msg}
-        with open(self.path, "a") as f:
+        with open(self.path, "a", encoding="utf-8") as f:
             f.write(json.dumps(e) + "\n")
         self.entries[e["id"]], self.head = e, e["id"]
         return e["id"]
@@ -127,11 +127,11 @@ class Agent:
             parts.append("PLAN MODE: investigate and write plan.md. Do not change other files.")
         mem = self.ws.root / "MEMORY.md"
         if mem.exists():
-            parts.append("## MEMORY.md (durable notes from past sessions)\n" + mem.read_text()[-6000:])
+            parts.append("## MEMORY.md (durable notes from past sessions)\n" + mem.read_text(encoding="utf-8")[-6000:])
         skills_dir = self.ws.root / "skills"
         if skills_dir.exists() and "skill_view" in self.tool_names:
             # Lazy loading: only the first lines (name + description) go in now.
-            all_heads = {f.parent.name: " ".join(f.read_text().splitlines()[:4])[:300]
+            all_heads = {f.parent.name: " ".join(f.read_text(encoding="utf-8").splitlines()[:4])[:300]
                          for f in sorted(skills_dir.glob("*/SKILL.md"))}
             keep = self._skills_for_task(all_heads)
             heads = [f"- {n}: {h}" for n, h in all_heads.items() if n in keep]
@@ -243,7 +243,7 @@ class Agent:
         # Memory flush (OpenClaw): write the summary to a dated note before it leaves context.
         notes = self.ws.state / "notes"
         notes.mkdir(exist_ok=True)
-        with open(notes / f"{time.strftime('%Y-%m-%d')}.md", "a") as f:
+        with open(notes / f"{time.strftime('%Y-%m-%d')}.md", "a", encoding="utf-8") as f:
             f.write(f"\n## {time.strftime('%H:%M')} compaction\n{summary}\n")
         # New chain: summary becomes the root, recent messages are re-appended after it.
         self.session.append({"role": "user", "compacted": True,

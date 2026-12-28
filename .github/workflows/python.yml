@@ -1,0 +1,33 @@
+name: Python
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14.11", "3.15.3"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install checkers
+        run: python -m pip install ruff mypy pytest
+      - name: Compile
+        run: python -m compileall -q .claude/skills tests
+      - name: Lint
+        run: python -m ruff check .claude/skills tests
+      - name: Typecheck
+        run: python -m mypy
+      - name: Test
+        run: python -m pytest -q
+        env:
+          PYTHONWARNDEFAULTENCODING: "1"

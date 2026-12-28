@@ -644,17 +644,60 @@
       .notify-form { flex-direction: column; align-items: stretch; }
     }
 
+    /* ── ENTRANCE + SCROLL TRANSITIONS ── */
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(1.15rem); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes glow-in {
+      from { opacity: 0; transform: translateY(1.4rem) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+    .hero-copy > * {
+      animation: rise-in 0.75s ease both;
+    }
+    .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero-copy > *:nth-child(2) { animation-delay: 0.14s; }
+    .hero-copy > *:nth-child(3) { animation-delay: 0.22s; }
+    .hero-copy > *:nth-child(4) { animation-delay: 0.3s; }
+    .hero-copy > *:nth-child(5) { animation-delay: 0.4s; }
+    .hero-img-wrap { animation: glow-in 0.9s ease 0.18s both; }
+
+    html.js .reveal {
+      opacity: 0;
+      transform: translateY(1.35rem);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    html.js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    .gallery-item.reveal { transition-delay: var(--reveal-delay, 0s); }
+    .step.reveal { transition-delay: var(--reveal-delay, 0s); }
+    .board-cell {
+      animation: rise-in 0.45s ease both;
+      animation-delay: var(--cell-delay, 0s);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
         scroll-behavior: auto !important;
+      }
+      .hero-copy > *,
+      .hero-img-wrap,
+      .board-cell {
+        animation: none !important;
       }
       .btn-gold:hover,
       .board-cell:hover,
       .gallery-item:hover img { transform: none; }
+      html.js .reveal { opacity: 1; transform: none; }
     }
 
     /* ── COMING SOON + NOTIFY ── */
@@ -728,7 +771,7 @@
   <!-- HERO -->
   <div style="background:var(--ink);">
     <div class="hero">
-      <div>
+      <div class="hero-copy">
         <p class="hero-eyebrow">&#x2665; The Spirit Board for the Digital Age</p>
         <h1>Weji</h1>
         <p class="hero-sub-title">The Emoji Spirit Board</p>
@@ -759,7 +802,7 @@
 
   <!-- WHAT IS WEJI -->
   <section id="what" class="what-section">
-    <div class="what-inner">
+    <div class="what-inner reveal">
       <div>
         <p class="section-eyebrow">What is Weji?</p>
         <h2 class="section-title">A Spirit Board for the<br>Emoji Era</h2>
@@ -785,7 +828,7 @@
       30+ emoji. One planchette. Infinite possibilities. The spirits await.
     </p>
 
-    <div class="board-grid">
+    <div class="board-grid reveal">
       <div class="board-title-bar">&#x1F52E; weji &#x1F52E;</div>
 
       <!-- Row 1: Objects -->
@@ -849,22 +892,22 @@
       <p class="section-eyebrow" style="text-align:center;">The Ritual</p>
       <h2 class="section-title" style="text-align:center;">How to Summon</h2>
       <div class="steps">
-        <div class="step">
+        <div class="step reveal" style="--reveal-delay:0s">
           <div class="step-num">I</div>
           <h3>Gather</h3>
           <p>Assemble 2&ndash;4 seekers. Dim the lights. Place the Weji board on a flat surface. Light a candle if the mood strikes.</p>
         </div>
-        <div class="step">
+        <div class="step reveal" style="--reveal-delay:0.08s">
           <div class="step-num">II</div>
           <h3>Place</h3>
           <p>All players lightly rest fingertips on the hand-finished dark walnut planchette. Do not grip. The spirits guide &mdash; you merely accompany.</p>
         </div>
-        <div class="step">
+        <div class="step reveal" style="--reveal-delay:0.16s">
           <div class="step-num">III</div>
           <h3>Ask</h3>
           <p>One player speaks a question aloud. Open-ended works best. The spirits have feelings. Don&rsquo;t ask boring questions.</p>
         </div>
-        <div class="step">
+        <div class="step reveal" style="--reveal-delay:0.24s">
           <div class="step-num">IV</div>
           <h3>Receive</h3>
           <p>The planchette moves to the answer. Emoji. Plural if necessary. Interpret accordingly. Debate enthusiastically.</p>
@@ -878,23 +921,23 @@
     <p class="section-eyebrow">In the Wild</p>
     <h2 class="section-title">Weji Sightings</h2>
     <div class="gallery-grid">
-      <div class="gallery-item wide">
+      <div class="gallery-item wide reveal" style="--reveal-delay:0s">
         <picture><source srcset="images/photo3.webp" type="image/webp">
           <img src="images/photo3.jpg" width="1600" height="1200" alt="Weji board, close detail of the engraved emoji grid" loading="lazy"></picture>
       </div>
-      <div class="gallery-item">
+      <div class="gallery-item reveal" style="--reveal-delay:0.06s">
         <picture><source srcset="images/photo5.webp" type="image/webp">
           <img src="images/photo5.jpg" width="1200" height="1600" alt="Weji board resting on a skeleton with crystals" loading="lazy"></picture>
       </div>
-      <div class="gallery-item">
+      <div class="gallery-item reveal" style="--reveal-delay:0.12s">
         <picture><source srcset="images/photo4.webp" type="image/webp">
           <img src="images/photo4.jpg" width="1600" height="1200" alt="Weji walnut planchette on white fur" loading="lazy"></picture>
       </div>
-      <div class="gallery-item">
+      <div class="gallery-item reveal" style="--reveal-delay:0.18s">
         <picture><source srcset="images/photo2.webp" type="image/webp">
           <img src="images/photo2.jpg" width="1600" height="1200" alt="Weji board with its planchette, ready for a seance" loading="lazy"></picture>
       </div>
-      <div class="gallery-item wide">
+      <div class="gallery-item wide reveal" style="--reveal-delay:0.24s">
         <picture><source srcset="images/photo6.webp" type="image/webp">
           <img src="images/photo6.jpg" width="1600" height="900" alt="Weji planchette among comparative anatomy specimens" loading="lazy"></picture>
       </div>
@@ -903,7 +946,7 @@
 
   <!-- SHOP -->
   <div id="shop" class="shop-section">
-    <div class="shop-inner">
+    <div class="shop-inner reveal">
       <picture>
         <source srcset="images/photo4.webp" type="image/webp">
         <img class="shop-img" src="images/photo4.jpg" width="1600" height="1200" loading="lazy" alt="Weji planchette, hand-finished dark walnut">
@@ -938,11 +981,11 @@
   <!-- MADE IN RVA -->
   <div class="rva-band">
     <p class="section-eyebrow" style="text-align:center; margin-bottom:1rem;">Made in RVA</p>
-    <p>Weji was born at Global Game Jam in Richmond, Virginia &mdash; created by people who believe the spirits deserve better communication tools. Every board is cut, engraved, and assembled by hand. The spirits approve.</p>
+    <p class="reveal">Weji was born at Global Game Jam in Richmond, Virginia &mdash; created by people who believe the spirits deserve better communication tools. Every board is cut, engraved, and assembled by hand. The spirits approve.</p>
   </div>
 
   <!-- CTA -->
-  <div class="cta-section">
+  <div class="cta-section reveal">
     <div class="ornament" aria-hidden="true" style="font-size:2rem; margin-bottom:1rem; opacity:0.8;">&#x1F52E;</div>
     <h2>The Spirits Are Waiting.</h2>
     <p>Kickstarter runs August 10 &ndash; September 2, 2027. Shipping is US-only: boards ship September 27 &ndash; October 15, 2027, before Halloween, and custom boards follow in November 2027. Be first through the veil.</p>
@@ -965,6 +1008,27 @@
   </footer>
 
   <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var nodes = document.querySelectorAll('.reveal');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        nodes.forEach(function (n) { io.observe(n); });
+      }
+      document.querySelectorAll('.board-cell').forEach(function (cell, i) {
+        cell.style.setProperty('--cell-delay', (i * 0.025) + 's');
+      });
+    })();
     (function () {
       var form = document.querySelector('form[name="weji-launch"]');
       if (!form) return;

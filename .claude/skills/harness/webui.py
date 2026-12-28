@@ -29,6 +29,8 @@ HERE = Path(__file__).resolve().parent
 SUB_RULES = ("You are a read-only research subagent. Explore, then answer "
              "in under 200 words with file paths and line numbers.")
 NAME_RX = re.compile(r"^[\w.-]{1,60}$")
+# Python 3.15 soft-deprecated re.match in favor of re.prefixmatch; keep 3.10+ compatibility.
+_PREFIXMATCH = getattr(re, "prefixmatch", re.match)
 
 
 class Stopped(Exception):
@@ -44,7 +46,7 @@ class WebAgent(Agent):
     def _log(self, s):
         s = s.strip()
         # replies and tool calls already arrive as structured events; keep the rest
-        if not s or s.startswith("-> ") or (re.match(r"\[[\w.:-]+\] ", s) and not s.startswith("[jev]")):
+        if not s or s.startswith("-> ") or (_PREFIXMATCH(r"\[[\w.:-]+\] ", s) and not s.startswith("[jev]")):
             return
         self.emit({"type": "log", "text": s, "depth": self.depth})
 
@@ -224,7 +226,7 @@ def make_handler(state, allowed_hosts):
                 if f.name.startswith("_sub_"):
                     continue
                 title = ""
-                with open(f) as fh:
+                with open(f, encoding="utf-8") as fh:
                     for line in fh:
                         m = json.loads(line)["msg"]
                         if m["role"] == "user" and not m.get("compacted"):

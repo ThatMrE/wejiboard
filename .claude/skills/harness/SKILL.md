@@ -9,6 +9,8 @@ argument-hint: "[model or models] [task]"
 This folder holds tinyharness: an agent loop (`agent.py`) that gives any model the same
 tools (read, write, edit, grep, glob, bash, delegate to a read-only subagent), plus
 `compare.py` and `webui.py`. Standard library only. Run it with `python3 <base dir>/agent.py`.
+`providers.py` is the single copy of the model client; the other-models skill loads it
+through `llm.py` instead of keeping a second copy.
 
 Models are named by **spec**: `grok`, `gemini`, `deepseek`, `mistral`, `claude`,
 `openai:<model-id>`, `openrouter:<model-id>`, `groq:<model-id>`, `ollama:<model>`.

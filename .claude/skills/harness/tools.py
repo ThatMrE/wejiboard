@@ -11,7 +11,7 @@ Article mapping:
   skill_view -> Hermes lazy-loaded skills
   remember   -> Hermes MEMORY.md (agent-writable memory)
 """
-import os, re, subprocess, time, uuid
+import re, subprocess, time, uuid
 from pathlib import Path
 
 MAX_LINES = 200          # anything longer goes to disk, tail goes to the model
@@ -37,7 +37,7 @@ class Workspace:
         if len(lines) <= MAX_LINES and len(text) <= MAX_CHARS:
             return text
         f = self.state / "outputs" / f"{time.strftime('%H%M%S')}-{uuid.uuid4().hex[:6]}.txt"
-        f.write_text(text)
+        f.write_text(text, encoding="utf-8")
         tail = "\n".join(lines[-MAX_LINES:])[-MAX_CHARS:]
         return (f"[output was {len(lines)} lines; full text saved to {f.relative_to(self.root)}. "
                 f"Use read or grep on that file if you need more.]\n...\n{tail}")
@@ -45,7 +45,7 @@ class Workspace:
 
 # ─── tool implementations: (workspace, args) -> str ─────────────────────────
 def t_read(ws, a):
-    lines = ws.path(a["path"]).read_text(errors="replace").splitlines()
+    lines = ws.path(a["path"]).read_text(encoding="utf-8", errors="replace").splitlines()
     start = int(a.get("offset", 1)) - 1
     chunk = lines[start:start + int(a.get("limit", 400))]
     return "\n".join(f"{i + start + 1:5}| {l}" for i, l in enumerate(chunk)) or "(empty file)"
@@ -54,23 +54,23 @@ def t_read(ws, a):
 def t_write(ws, a):
     p = ws.path(a["path"])
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(a["content"])
+    p.write_text(a["content"], encoding="utf-8")
     return f"wrote {len(a['content'])} chars to {a['path']}"
 
 
 def t_edit(ws, a):
     p = ws.path(a["path"])
-    text = p.read_text()
+    text = p.read_text(encoding="utf-8")
     n = text.count(a["old"])
     if n != 1:   # refusing ambiguity is what makes edits safe
         return f"error: 'old' matched {n} times; it must match exactly once. Add more context."
-    p.write_text(text.replace(a["old"], a["new"]))
+    p.write_text(text.replace(a["old"], a["new"]), encoding="utf-8")
     return f"edited {a['path']}"
 
 
 def t_bash(ws, a):
     r = subprocess.run(a["command"], shell=True, cwd=ws.root, capture_output=True,
-                       text=True, timeout=int(a.get("timeout", 120)))
+                       text=True, encoding="utf-8", timeout=int(a.get("timeout", 120)))
     return ws.clip(f"exit={r.returncode}\n{r.stdout}{r.stderr}")
 
 
@@ -91,7 +91,7 @@ def t_grep(ws, a):
         if not p.is_file() or ".harness" in p.parts or ".git" in p.parts:
             continue
         try:
-            for i, line in enumerate(p.read_text(errors="ignore").splitlines(), 1):
+            for i, line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
                 if rx.search(line):
                     hits.append(f"{p.relative_to(ws.root)}:{i}: {line.strip()[:200]}")
         except OSError:
@@ -101,11 +101,11 @@ def t_grep(ws, a):
 
 def t_skill_view(ws, a):
     f = ws.root / "skills" / a["name"] / "SKILL.md"
-    return f.read_text() if f.exists() else f"no skill named {a['name']}"
+    return f.read_text(encoding="utf-8") if f.exists() else f"no skill named {a['name']}"
 
 
 def t_remember(ws, a):
-    with open(ws.root / "MEMORY.md", "a") as f:
+    with open(ws.root / "MEMORY.md", "a", encoding="utf-8") as f:
         f.write(f"- {a['fact'].strip()}\n")
     return "saved to MEMORY.md (loads into every future session)"
 
