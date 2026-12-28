@@ -10,14 +10,11 @@ The site is a static page: the board story, a photo gallery, and a launch-list f
 
 ## Local preview
 
-There is no build step and no site dependencies. From the repository root:
+There is no build step and no dependencies. From the repository root:
 
 ```bash
 python3 -m http.server 8080
 ```
-
-The Claude skills under `.claude/skills/` are stdlib-only Python. They are checked on
-Python 3.14.11 and 3.15.3 (`requires-python` is 3.10+).
 
 Then open [http://localhost:8080](http://localhost:8080).
 

@@ -1,8 +1,3 @@
 ﻿images/demo-video.mp4
-__pycache__/
-*.py[cod]
-.harness/
-.mypy_cache/
-.ruff_cache/
-.pytest_cache/
-
+.claude/skills/harness/
+.claude/skills/other-models/
